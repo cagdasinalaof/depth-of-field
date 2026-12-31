@@ -56,7 +56,7 @@ npm run lint     # ESLint
 npm run build    # tip kontrolü + üretim derlemesi
 ```
 
-Güvenlik: Vite geliştirme/önizleme sunucusu yalnız yerel makinede (loopback) çalıştırılmalıdır; ağa açılmamalıdır. GitHub Pages yalnızca üretilmiş statik dosyaları sunar. Geliştirme araçlarında kalan güvenlik bildirimleri için [CHANGES.md](CHANGES.md) içindeki güncel notlara bakın.
+Güvenlik: Vite geliştirme/önizleme sunucusu yalnız yerel makinede (loopback) çalıştırılmalıdır; ağa açılmamalıdır. GitHub Pages yalnızca üretilmiş statik dosyaları sunar. 31 Aralık 2026 tarihli son bağımlılık denetiminde hem `npm audit` hem de `npm audit --omit=dev` sıfır bildirim verdi. Ayrıntılar ve bu sonucun sınırları için [CHANGES.md](CHANGES.md) içindeki güncel güvenlik notlarına bakın.
 
 Not: Erişilebilirlik ve mobil yerleşim testi (`App.responsive.test.tsx`) için Playwright tarayıcısının kurulu olması gerekir: `npx playwright install chromium`.
 
