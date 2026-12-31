@@ -27,3 +27,33 @@ test("keeps valid values and ignores missing keys", () => {
 test("rejects a sensor that is not in the known list", () => {
   assert.equal(parseSetup("?s=Imaginary", SENSORS).sensor, undefined);
 });
+
+test("custom sensor and hyperfocal precision survive a share-link round trip", () => {
+  const state = {
+    distanceInches: 124.123456789,
+    focalMm: 50,
+    aperture: 11,
+    sensor: "Custom",
+    customSensorWidth: 23.5,
+    customSensorHeight: 15.6,
+  };
+  assert.deepEqual(parseSetup(serializeSetup(state), SENSORS), state);
+});
+
+test("invalid or absent custom dimensions use safe defaults", () => {
+  assert.deepEqual(parseSetup("?s=Custom&w=0&h=-3", SENSORS), {
+    sensor: "Custom", customSensorWidth: 36, customSensorHeight: 24,
+  });
+  assert.deepEqual(parseSetup("?s=Custom&w=Infinity&h=1e99", SENSORS), {
+    sensor: "Custom", customSensorWidth: 36, customSensorHeight: 24,
+  });
+  assert.deepEqual(parseSetup("?s=Custom", SENSORS), {
+    sensor: "Custom", customSensorWidth: 36, customSensorHeight: 24,
+  });
+});
+
+test("empty values and custom fields on standard sensors are not applied", () => {
+  assert.deepEqual(parseSetup("?d=&f=&n=&s=1%2F1.3-inch&w=30&h=20", SENSORS), {
+    sensor: "1/1.3-inch",
+  });
+});

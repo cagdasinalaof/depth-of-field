@@ -178,8 +178,8 @@ function buildViewPath(
 
 export default function PhotographyGraphic({
   distanceToSubjectInInches,
-  nearFocalPointInInches,
-  farFocalPointInInches,
+  nearFocalPointInInches: nearTrue,
+  farFocalPointInInches: farTrue,
   farDistanceInInches,
   subject,
   focalLength,
@@ -208,13 +208,16 @@ export default function PhotographyGraphic({
   droneTilt?: number;
 }) {
   const convertUnits = system === "Imperial" ? toImperial : toMetric;
+  const validDof = Number.isFinite(nearTrue);
+  const nearFocalPointInInches = validDof ? Math.min(nearTrue, farDistanceInInches) : distanceToSubjectInInches;
+  const farFocalPointInInches = validDof ? Math.min(farTrue, farDistanceInInches) : distanceToSubjectInInches;
 
   const svgRef = useRef<SVGSVGElement>(null);
   const mouseDownRef = useRef(false);
   function onMouseDown() {
     mouseDownRef.current = true;
   }
-  // KNOWN ISSUE (original code): no onMouseLeave or touch handlers, so the drag can stick after the pointer leaves the SVG. See CHANGES.md.
+  // Release on pointer exit as well as mouse-up.
   function onMouseUp() {
     mouseDownRef.current = false;
   }
@@ -228,7 +231,7 @@ export default function PhotographyGraphic({
       const cursorpt = pt.matrixTransform(
         svgRef.current!.getScreenCTM()!.inverse()
       );
-      const x = Math.max(5, Math.min(farDistanceInInches, cursorpt.x));
+      const x = Math.max(10, Math.min(farDistanceInInches, cursorpt.x));
       onChangeDistance?.(x);
     }
   }
@@ -258,7 +261,7 @@ export default function PhotographyGraphic({
             height - 1
           }) rotate(-90)`}
         >
-          {convertUnits(nearFocalPointInInches, 0)}
+          {convertUnits(nearTrue, 0)}
         </text>
         <text
           fill={fill}
@@ -266,7 +269,7 @@ export default function PhotographyGraphic({
           textAnchor="start"
           transform={`translate(${farFocalPointInInches + 0.5} 1) rotate(90)`}
         >
-          {convertUnits(farFocalPointInInches, 0)}
+          {convertUnits(farTrue, 0)}{farTrue > farDistanceInInches ? " →" : ""}
         </text>
       </>
     );
@@ -285,9 +288,10 @@ export default function PhotographyGraphic({
       ref={svgRef}
       onMouseDown={onMouseDown}
       onMouseUp={onMouseUp}
+      onMouseLeave={onMouseUp}
       onMouseMove={onMouseMove}
       xmlns="http://www.w3.org/2000/svg"
-      viewBox={`-43.5 0 ${farDistanceInInches} ${height + 12}`}
+      viewBox={`-43.5 0 ${farDistanceInInches + 51.5} ${height + 12}`}
       style={{ width: "100%", height: "auto", color: textColor }}
     >
       <defs>
@@ -362,7 +366,7 @@ export default function PhotographyGraphic({
         fontSize={3}
         textAnchor="middle"
       >
-        {convertUnits(farFocalPointInInches - nearFocalPointInInches)}
+        {validDof ? convertUnits(farTrue - nearTrue) : "—"}
       </text>
 
       <text
