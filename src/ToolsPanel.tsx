@@ -119,7 +119,7 @@ function textFor(lang: Lang): ToolsText {
 }
 
 function formatM(mm: number, inf: string) {
-  return mm === Infinity ? inf : `${(mm / 1000).toFixed(2)} m`;
+  return mm === Infinity ? inf : Number.isFinite(mm) ? `${(mm / 1000).toFixed(2)} m` : "—";
 }
 
 function download(blob: Blob, name: string) {

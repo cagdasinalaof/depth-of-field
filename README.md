@@ -6,9 +6,11 @@ Interactive depth-of-field visualizer and calculator: see how focal length, aper
 
 ---
 
-## Ana Yazar
+## Yazar ve katkılar
 
-**Çağdaş İNAL** — Türkçe uyarlama, drone modu ve genişletmeler.
+**Jack Herrington** — özgün proje (MIT).
+
+**Çağdaş İNAL** — Türkçe uyarlama ve genişletmeler.
 
 Bu depo, Jack Herrington'ın MIT lisanslı [depth-of-field](https://github.com/jherr/depth-of-field) projesinin bir türevidir. Orijinal yazar ve lisans bilgileri korunmuştur (bkz. `LICENSE.txt`).
 
@@ -49,10 +51,12 @@ Katkılar memnuniyetle karşılanır. Aşağıdaki adımlar yeni bir geliştiric
 ```bash
 npm install
 npm run dev      # geliştirme sunucusu
-npm test         # birim testleri (tsx --test)
+npm test         # birim ve Chromium testleri (Node 24 + tsx)
 npm run lint     # ESLint
 npm run build    # tip kontrolü + üretim derlemesi
 ```
+
+Güvenlik: Vite geliştirme/önizleme sunucusu yalnız yerel makinede (loopback) çalıştırılmalıdır; ağa açılmamalıdır. GitHub Pages yalnızca üretilmiş statik dosyaları sunar. Geliştirme araçlarında kalan güvenlik bildirimleri için [CHANGES.md](CHANGES.md) içindeki güncel notlara bakın.
 
 Not: Erişilebilirlik ve mobil yerleşim testi (`App.responsive.test.tsx`) için Playwright tarayıcısının kurulu olması gerekir: `npx playwright install chromium`.
 

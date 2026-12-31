@@ -8,7 +8,7 @@ projeyi küçültmek değil, hangi noktaların düzeltilmesi gerektiğini kayda 
 
 ## Orijinal koddaki hatalar
 
-Durum: **açık** (bu sürümde düzeltilmedi; her biri ayrı onayla ele alınacak).
+Aşağıdaki tablo ilk incelemenin tarihsel kaydıdır. Güncel durum için hemen alttaki düzeltme kaydına bakın.
 
 | # | Dosya | Hata | Etki | Doğrulama |
 |---|-------|------|------|-----------|
@@ -26,6 +26,18 @@ Durum: **açık** (bu sürümde düzeltilmedi; her biri ayrı onayla ele alınac
 | 12 | Testler | 4 test var, optik hesaplar (DoF, hiperfokal, pozlama) için test yok. | Regresyon riski. | Dosya sayımı. |
 | 13 | `src/App.responsive.test.tsx` | Playwright tarayıcısı kurulu değilse test düşüyor. | Yerel ortamda testler yeşil değil. | `npm test` çıktısı. Ortama bağlı, kod hatası değil. |
 | 14 | `src/utils/units.ts` `toMetric` | Her zaman santimetre; metre gösterilmiyor. | Uzun mesafelerde okunabilirlik. | Kod okuması. |
+
+## 2D optik doğruluk güncellemesi (31 Aralık 2026)
+
+- **Düzeltildi:** #1 ve #2: tek fiziksel hesap motoru; çizim sınırı sayısal sonucu, sınıflandırmayı ve CSV'yi etkilemez. Mesafe grafiği ve kaydırıcı aynı 10–400 inç aralığını kullanır. Hiperfokal sınır tam olarak H'de sonsuza ulaşır.
+- **Düzeltildi:** #3: fotoğrafın A modu, otomatik pozlama komutu ve HUD aynı efektif ISO değerini kullanır; standart 1/125 gibi enstantane etiketleri doğru yazılır.
+- **Düzeltildi:** #4: özel sensör aralığı 0,1–500 mm; geçersiz değerler hesaplamaya girmez. Özel sensör boyutları paylaşım bağlantısı ve kayıtlı kurulumda korunur. Orta format ön ayarları için nominal film alanları ve köşegen/1500 CoC kuralı kullanılır. Gerçek kamera kapıları farklılık gösterebilir.
+- **Düzeltildi:** #5 ve #14: fit/inç yuvarlamasında 12 inç taşması giderildi; 1 metre üzerindeki metrik mesafeler metre olarak gösterilir. Fiziksel olarak geçersiz odak mesafesi `—` gösterir; CSV geçersiz sınırları boş bırakır.
+- **Kısmen düzeltildi:** #6: fare grafiğin dışına çıktığında tutuk sürükleme sonlanır; özel dokunmatik ve klavye etkileşimleri hâlâ geliştirme konusudur.
+- **Düzeltildi:** #11 önceki CI değişikliğiyle zaten çözülmüştü; #12 için optik, birim, paylaşım, pozlama ve tarayıcı regresyonları eklendi. Test komutu Node 24 ile kök ve iç klasörleri kapsayan deseni kullanır. #13 için Chromium kurulumu gerekir; CI bunu yapar.
+- **Açık:** #7–#10, daha geniş dil/erişilebilirlik çalışması, kamera veri kaynaklarının tek tek doğrulanması ve ileri ürün fikirleri. 3D, ayrı proje kapsamındadır.
+- Bağımlılıklar: mevcut #2 numaralı uyumlu lockfile güncellemesi bu adayda korunur. 31 Aralık 2026 npm denetimi: tüm bağımlılıklar 47 bulgudan 8'e (1 kritik, 7 orta), üretim bağımlılıkları 7 orta düzey bağımlılık zinciri kaydından 0'a indi. Kalanlar geliştirme araçları (Vite, esbuild, minimatch ve ilişkili paketler); önerilen Vite 8 / TypeScript ESLint 8 geçişleri ayrı uyumluluk çalışması gerektiriyor. Geliştirme sunucusunu ağa açmayın; GitHub Pages statik üretim çıktısından oluşur.
+- MIT lisansı ve Jack Herrington'ın özgün yazar atfı korunur. Bu güncellemede 3D kaynak kodu veya varlığı kullanılmadı.
 
 Not: Kullanıcı incelemesinde verilen "596 kB paket boyutu" ve "2197 px sayfa yüksekliği" değerleri
 bu sürümde doğrulanmadı.
@@ -65,7 +77,7 @@ bu sürümde doğrulanmadı.
 ### Kod notları
 - Yukarıdaki açık hatalardan 1, 4, 5 ve 6 numaralı olanların yanına `KNOWN ISSUE` yorumu eklendi. Davranış değişmedi.
 
-## Doğrulama
+## Tarihsel doğrulama (ilk inceleme)
 
 - `tsc --noEmit`: temiz.
 - Birim testleri: drone (6), setupState (4), selectStyles (1), PhotographyGraphic (2) geçiyor. `App.responsive.test.tsx` Playwright tarayıcısı olmadığı için başarısız (ortam kaynaklı, koddan değil).
