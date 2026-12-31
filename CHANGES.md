@@ -39,6 +39,13 @@ Aşağıdaki tablo ilk incelemenin tarihsel kaydıdır. Güncel durum için heme
 - Bağımlılıklar: mevcut #2 numaralı uyumlu lockfile güncellemesi bu adayda korunur. 31 Aralık 2026 npm denetimi: tüm bağımlılıklar 47 bulgudan 8'e (1 kritik, 7 orta), üretim bağımlılıkları 7 orta düzey bağımlılık zinciri kaydından 0'a indi. Kalanlar geliştirme araçları (Vite, esbuild, minimatch ve ilişkili paketler); önerilen Vite 8 / TypeScript ESLint 8 geçişleri ayrı uyumluluk çalışması gerektiriyor. Geliştirme sunucusunu ağa açmayın; GitHub Pages statik üretim çıktısından oluşur.
 - MIT lisansı ve Jack Herrington'ın özgün yazar atfı korunur. Bu güncellemede 3D kaynak kodu veya varlığı kullanılmadı.
 
+## Geliştirme araçları güvenlik güncellemesi (31 Aralık 2026)
+
+- Vite 5 → **6.4.6** (güncel yamalı minimal ana sürüm), TypeScript ESLint parser/plugin 7 → **8.79.0**, tsx → **4.23.18**. Üretim React/Chakra sürümleri değiştirilmedi; mevcut React eklentisi Vite 6 ile uyumlu. Node 24 ve TypeScript 5.9 ile denetlendi.
+- Uyumlu lockfile güncellemesinden kalan Vite/esbuild/minimatch açıklarını giderir; Vite'ın esbuild sürümü 0.25.12, tsx'in esbuild sürümü 0.28.2'dir.
+- Temiz `npm ci` sonrasında `npm audit`: 0; `npm audit --omit=dev`: 0 (31 Aralık 2026 denetim görüntüsü). Bu, o tarihteki bilinen npm açıkları için sonuçtur; gelecekteki güvenlik açığı yokluğu garantisi değildir.
+- Geliştirme sunucusunu ağa açmama önerisi geçerlidir. ESLint 8'in kullanımdan kalkmış olması ayrı bakım planında ele alınmalıdır; bu yama konfigürasyon göçü gerektirmeden denetlenen açıkları giderir.
+
 Not: Kullanıcı incelemesinde verilen "596 kB paket boyutu" ve "2197 px sayfa yüksekliği" değerleri
 bu sürümde doğrulanmadı.
 
